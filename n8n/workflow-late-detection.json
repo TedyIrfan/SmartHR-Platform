@@ -1,0 +1,177 @@
+{
+  "name": "SmartHR - Deteksi Keterlambatan & Marking",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "attendance-late-hook",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook: Clock-In Dipicu",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.item.json;\nconst status = data.status || 'present';\n\nif (status === 'late') {\n  return {\n    employee_name: data.employee_name,\n    nip: data.nip,\n    department: data.department,\n    date: data.date,\n    clock_in: data.clock_in,\n    status: 'late',\n    notification: `PERINGATAN: ${data.employee_name} (${data.nip}) dari ${data.department} terlambat hari ini. Clock-in: ${data.clock_in}`,\n    severity: 'high'\n  };\n}\n\nreturn {\n  employee_name: data.employee_name,\n  nip: data.nip,\n  department: data.department,\n  date: data.date,\n  clock_in: data.clock_in,\n  status: 'present',\n  notification: `${data.employee_name} (${data.nip}) absen tepat waktu.`,\n  severity: 'low'\n};"
+      },
+      "id": "check-late",
+      "name": "Cek Status Keterlambatan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "if-late-cond-1",
+              "leftValue": "={{ $json.severity }}",
+              "rightValue": "high",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "if-late",
+      "name": "Apakah Terlambat?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "message",
+              "value": "={{ $json.notification }}"
+            },
+            {
+              "name": "employee_name",
+              "value": "={{ $json.employee_name }}"
+            },
+            {
+              "name": "nip",
+              "value": "={{ $json.nip }}"
+            },
+            {
+              "name": "event",
+              "value": "attendance_late"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{ $now }}"
+            }
+          ]
+        }
+      },
+      "id": "format-notif",
+      "name": "Format Notifikasi HRD",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [850, 250]
+    },
+    {
+      "parameters": {},
+      "id": "end-late",
+      "name": "Selesai (Terlambat)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1050, 250]
+    },
+    {
+      "parameters": {},
+      "id": "end-ontime",
+      "name": "Selesai (Tepat Waktu)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [850, 400]
+    },
+    {
+      "parameters": {
+        "content": "## Workflow Deteksi Keterlambatan\n\n**Trigger:** Webhook — dipanggil backend setelah karyawan clock-in\n\n**Flow:**\n1. Backend POST ke webhook ini dengan data absensi\n2. Cek apakah status = \"late\"\n3. Jika terlambat → format notifikasi untuk HRD\n4. Jika tepat waktu → selesai\n\n**Catatan:** Tambah node Email/Telegram setelah \"Format Notifikasi HRD\" untuk kirim notif real."
+      },
+      "id": "sticky-header",
+      "name": "Dokumentasi",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [250, 100]
+    }
+  ],
+  "connections": {
+    "Webhook: Clock-In Dipicu": {
+      "main": [
+        [
+          {
+            "node": "Cek Status Keterlambatan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cek Status Keterlambatan": {
+      "main": [
+        [
+          {
+            "node": "Apakah Terlambat?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apakah Terlambat?": {
+      "main": [
+        [
+          {
+            "node": "Format Notifikasi HRD",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Selesai (Tepat Waktu)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Notifikasi HRD": {
+      "main": [
+        [
+          {
+            "node": "Selesai (Terlambat)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveExecutionProgress": false,
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "pinData": {},
+  "versionId": "1.0.0",
+  "active": false
+}

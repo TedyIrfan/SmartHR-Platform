@@ -1,0 +1,2244 @@
+[
+  {
+    "id": "TC001",
+    "title": "Log in as employee and reach the employee dashboard",
+    "description": "This verifies an employee can sign in via the demo account button and land on the correct role dashboard.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Click the Pegawai demo account button to auto-fill employee credentials"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the employee dashboard /pegawai is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Log in as HRD and reach the HRD dashboard",
+    "description": "This verifies an HRD user can sign in with valid credentials and land on the correct role dashboard.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the HRD dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Log in as finance and reach the finance dashboard",
+    "description": "This verifies a finance user can sign in with valid credentials and land on the correct role dashboard.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the finance dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Log in as admin and reach the admin dashboard",
+    "description": "This verifies an admin can sign in via the demo account button and land on the correct role dashboard.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Click the Admin demo account button to auto-fill admin credentials"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the admin dashboard /admin is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Clock in from the employee attendance page",
+    "description": "This verifies an employee without prior attendance (Dian/dian@tirta.id) can clock in and the attendance summary updates after confirmation.",
+    "category": "Employee Attendance Clock In/Out",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in email field with dian@tirta.id"
+      },
+      {
+        "type": "action",
+        "description": "Fill in password field with dian123"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /pegawai/absensi or click the attendance page link"
+      },
+      {
+        "type": "action",
+        "description": "Click the clock in (Masuk/Absen Masuk) button"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the clock in action in the confirmation dialog"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the attendance summary shows Hadir or clock in time is recorded"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Run bulk payroll for a selected period",
+    "description": "Finance users can select a payroll period and generate payroll records for that period in bulk.",
+    "category": "Finance Payroll Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/penggajian"
+      },
+      {
+        "type": "action",
+        "description": "Select a payroll period"
+      },
+      {
+        "type": "action",
+        "description": "Calculate payroll in bulk"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify payroll records for the selected period are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "View payroll summary and open a payslip",
+    "description": "An employee can open the payslip page, review salary summary information, expand a payslip, and see the detailed salary breakdown.",
+    "category": "Employee Payslip Viewing",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /pegawai/gaji"
+      },
+      {
+        "type": "action",
+        "description": "Expand a payslip entry"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify salary summary information is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a detailed salary breakdown is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Finance user sets department budgets for a period",
+    "description": "A finance user can select a period, set department budgets with notes, and save them successfully.",
+    "category": "Finance Budget Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open budget management"
+      },
+      {
+        "type": "action",
+        "description": "Select a period"
+      },
+      {
+        "type": "action",
+        "description": "Set budget amounts for departments"
+      },
+      {
+        "type": "action",
+        "description": "Add notes for the budget plan"
+      },
+      {
+        "type": "action",
+        "description": "Save the budgets"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the saved budget plan is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the budget summary reflects the updated values"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Submit a leave request from the employee request page",
+    "description": "This verifies an employee can create a leave request with dates and a reason and see it appear in history.",
+    "category": "Employee Leave Submission",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Click the Pegawai demo account button to auto-fill employee credentials"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /pegawai/pengajuan or click the Pengajuan link"
+      },
+      {
+        "type": "action",
+        "description": "Click Ajukan button to create a new request"
+      },
+      {
+        "type": "action",
+        "description": "Select Cuti Tahunan as the leave type"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid future start date into the start date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid future end date into the end date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the reason field with 'Annual leave for personal matters'"
+      },
+      {
+        "type": "action",
+        "description": "Click Kirim Pengajuan to submit the leave request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the request appears in submission history with status pending"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Update a salary approval decision",
+    "description": "Finance users can review a salary record and change its approval status successfully.",
+    "category": "Finance Payroll Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/penggajian"
+      },
+      {
+        "type": "action",
+        "description": "Review an employee salary record"
+      },
+      {
+        "type": "action",
+        "description": "Approve or reject the salary"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the salary status is updated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Ask the employee chatbot a question and see sources",
+    "description": "This verifies that an employee can ask the chatbot an SOP-based question and receive an answer with sources.",
+    "category": "AI Chatbot",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Click the Pegawai demo account button to auto-fill employee credentials"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /pegawai/chat or click Chat AI in sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Start a new chat session if needed"
+      },
+      {
+        "type": "action",
+        "description": "Type an SOP-related question into the chat input"
+      },
+      {
+        "type": "action",
+        "description": "Send the question"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an AI response is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify sources are displayed with the response"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Generate a payslip from a payroll record",
+    "description": "Finance users can open a payroll record and generate a payslip that can be viewed from the payroll screen.",
+    "category": "Finance Payroll Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/penggajian"
+      },
+      {
+        "type": "action",
+        "description": "Open a payroll record"
+      },
+      {
+        "type": "action",
+        "description": "Generate a payslip"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the payslip details are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Finance user records an income transaction",
+    "description": "A finance user can create an income transaction with a category and see it added to the table.",
+    "category": "Finance Transaction Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open transaction management"
+      },
+      {
+        "type": "action",
+        "description": "Create a new transaction"
+      },
+      {
+        "type": "action",
+        "description": "Choose income as the transaction type"
+      },
+      {
+        "type": "action",
+        "description": "Select a category"
+      },
+      {
+        "type": "action",
+        "description": "Submit the transaction"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new transaction appears in the transaction table"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "Approve a leave request",
+    "description": "HRD can review a leave request and approve it so the request status changes to approved.",
+    "category": "HRD Leave Approval",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /hrd/pengajuan"
+      },
+      {
+        "type": "action",
+        "description": "Filter leave requests by status"
+      },
+      {
+        "type": "action",
+        "description": "Open a leave request"
+      },
+      {
+        "type": "action",
+        "description": "Approve the request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the request status changes to approved"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the approved request remains in the list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC015",
+    "title": "Change password from profile settings",
+    "description": "An employee (Dian/dian@tirta.id) changes password from dian123 to dian1234, logs out, and logs in again with the new password.",
+    "category": "Employee Profile Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in email field with dian@tirta.id"
+      },
+      {
+        "type": "action",
+        "description": "Fill in password field with dian123"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /pegawai/profil"
+      },
+      {
+        "type": "action",
+        "description": "Enter dian123 as the current (old) password and dian1234 as the new password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the password change"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a password change confirmation is visible"
+      },
+      {
+        "type": "action",
+        "description": "Logout from the application"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in email field with dian@tirta.id"
+      },
+      {
+        "type": "action",
+        "description": "Fill in password field with dian1234"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login succeeds and employee dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC016",
+    "title": "Reject a leave request",
+    "description": "HRD can review a leave request and reject it so the request status changes to rejected. Requires at least one pending leave request.",
+    "category": "HRD Leave Approval",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Click the HRD demo account button to auto-fill HRD credentials"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /hrd/pengajuan"
+      },
+      {
+        "type": "action",
+        "description": "Filter leave requests by status Menunggu"
+      },
+      {
+        "type": "action",
+        "description": "Open a pending leave request"
+      },
+      {
+        "type": "action",
+        "description": "Click Tolak to reject the request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the request status changes to rejected (Ditolak)"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the rejected request remains in the list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC017",
+    "title": "Pay a finalized payroll record",
+    "description": "Finance users can mark payroll as final and pay an individual payroll record with the updated payment status visible afterward.",
+    "category": "Finance Payroll Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/penggajian"
+      },
+      {
+        "type": "action",
+        "description": "Mark a payroll record as final"
+      },
+      {
+        "type": "action",
+        "description": "Pay the payroll record"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the payment status is updated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC018",
+    "title": "Admin views the system overview dashboard",
+    "description": "An admin can open the dashboard and review consolidated summary information and pending work items.",
+    "category": "Admin Dashboard Overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the admin dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify system summary cards are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify pending approval items are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC019",
+    "title": "Bulk pay final payroll records",
+    "description": "Finance users can select all final payroll records and complete bulk payment for them.",
+    "category": "Finance Payroll Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/penggajian"
+      },
+      {
+        "type": "action",
+        "description": "Select all final payroll records"
+      },
+      {
+        "type": "action",
+        "description": "Start bulk payment"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the payment statuses are updated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC020",
+    "title": "Update profile contact details",
+    "description": "An employee can edit profile contact information and see the updated profile details saved.",
+    "category": "Employee Profile Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /pegawai/profil"
+      },
+      {
+        "type": "action",
+        "description": "Edit the contact details"
+      },
+      {
+        "type": "action",
+        "description": "Save the profile changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated profile information is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC021",
+    "title": "Create a new employee record",
+    "description": "HRD can create a new employee and see the record appear in the employee list.",
+    "category": "HRD Employee Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /hrd/karyawan"
+      },
+      {
+        "type": "action",
+        "description": "Create a new employee record"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the employee details"
+      },
+      {
+        "type": "action",
+        "description": "Submit the form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new employee appears in the employee list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the employee record is saved"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC022",
+    "title": "Create a new user account",
+    "description": "An admin can create a new user account and see it appear in the account list.",
+    "category": "Admin User Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the admin user management page"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new user account"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a unique email address"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a valid password"
+      },
+      {
+        "type": "action",
+        "description": "Select an admin role"
+      },
+      {
+        "type": "action",
+        "description": "Submit the user creation form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new account appears in the user list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the account is shown with the selected role"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC023",
+    "title": "Compare salary changes across months",
+    "description": "An employee can review multiple monthly payslips and compare salary changes between periods.",
+    "category": "Employee Payslip Viewing",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Click the Pegawai demo account button to auto-fill employee credentials"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /pegawai/gaji"
+      },
+      {
+        "type": "action",
+        "description": "Expand one payslip entry"
+      },
+      {
+        "type": "action",
+        "description": "Expand another payslip entry"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify multiple payslip periods are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify salary comparison information is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC024",
+    "title": "Finance user views the budget management page",
+    "description": "A finance user can open the budget management page and see the current budget summary for departments.",
+    "category": "Finance Budget Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open budget management"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify budget summary information is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify department budget entries are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC025",
+    "title": "Upload a new SOP document",
+    "description": "This verifies that an HRD user can upload an SOP document and see it added to the managed document list.",
+    "category": "HRD SOP Document Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the login credentials with {{LOGIN_USER}} and {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the SOP document management page"
+      },
+      {
+        "type": "action",
+        "description": "Upload a valid SOP document file"
+      },
+      {
+        "type": "action",
+        "description": "Optionally enter a document title"
+      },
+      {
+        "type": "action",
+        "description": "Submit the upload"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the uploaded document appears in the document list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC026",
+    "title": "Review and approve a purchase request",
+    "description": "This verifies that a finance user can filter purchase requests and approve one so its status updates in the list. Requires seed data: a pending purchase request must exist.",
+    "category": "Finance Purchase Request Review",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Click the Keuangan demo account button to auto-fill finance credentials"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/dana"
+      },
+      {
+        "type": "action",
+        "description": "Filter purchase requests by status Menunggu"
+      },
+      {
+        "type": "action",
+        "description": "Open a pending purchase request"
+      },
+      {
+        "type": "action",
+        "description": "Approve the purchase request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the request status is updated to Disetujui"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the filtered request list is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC027",
+    "title": "Submit a work report and see it in history",
+    "description": "An employee can submit a work report and then see the new report appear in the report history.",
+    "category": "Employee Work Report",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /pegawai/kinerja"
+      },
+      {
+        "type": "action",
+        "description": "Write a work report"
+      },
+      {
+        "type": "action",
+        "description": "Submit the work report"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the submitted report appears in the history"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a report timestamp is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC028",
+    "title": "Edit an employee record",
+    "description": "HRD can update an existing employee and see the saved details reflected in the record.",
+    "category": "HRD Employee Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /hrd/karyawan"
+      },
+      {
+        "type": "action",
+        "description": "Open an employee record"
+      },
+      {
+        "type": "action",
+        "description": "Edit employee details"
+      },
+      {
+        "type": "action",
+        "description": "Save changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated employee information is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the record reflects the saved changes"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC029",
+    "title": "Finance user opens the financial transaction page",
+    "description": "A finance user can open transaction management and see the financial summary and transaction table.",
+    "category": "Finance Transaction Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Click the Keuangan demo account button to auto-fill finance credentials"
+      },
+      {
+        "type": "action",
+        "description": "Click the Masuk ke dashboard submit button"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/keuangan or click Keuangan in sidebar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify financial summary cards are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the transaction table is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC030",
+    "title": "Create a promotion request from a review",
+    "description": "Verify that an HRD user can create a promotion request with a proposed salary and see it added to the promotion list.",
+    "category": "HRD Performance Review",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the performance review page"
+      },
+      {
+        "type": "action",
+        "description": "Select a promote recommendation"
+      },
+      {
+        "type": "action",
+        "description": "Open the promotion request flow"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the proposed salary"
+      },
+      {
+        "type": "action",
+        "description": "Submit the promotion request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the promotion request appears in the promotion request list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC031",
+    "title": "Submit a purchase request from the employee request page",
+    "description": "This verifies an employee can switch to the purchase request view, submit details, and see the request in history.",
+    "category": "Employee Leave Submission",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the leave request page link"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the purchase request view"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the request details with office supplies for team use"
+      },
+      {
+        "type": "action",
+        "description": "Submit the purchase request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the request appears in submission history"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC032",
+    "title": "Download a payslip as PDF",
+    "description": "An employee can download a selected payslip as a PDF from the payslip view.",
+    "category": "Employee Payslip Viewing",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /pegawai/gaji"
+      },
+      {
+        "type": "action",
+        "description": "Expand a payslip entry"
+      },
+      {
+        "type": "action",
+        "description": "Download the payslip"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected payslip remains available in the view"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC033",
+    "title": "Mark an employee absent",
+    "description": "HRD can mark an employee as absent and see the attendance status update in the report.",
+    "category": "HRD Attendance Monitoring",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /hrd/absensi"
+      },
+      {
+        "type": "action",
+        "description": "Mark an employee as absent"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the attendance status changes to absent"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated attendance record is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC034",
+    "title": "Mark an approved purchase request as paid",
+    "description": "This verifies that a finance user can open an approved purchase request and mark it as paid so the payment status updates.",
+    "category": "Finance Purchase Request Review",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/dana"
+      },
+      {
+        "type": "action",
+        "description": "Open an approved purchase request"
+      },
+      {
+        "type": "action",
+        "description": "Mark the purchase request as paid"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the payment status is updated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the purchase request remains visible in the list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC035",
+    "title": "Approve a promotion request at the proposed salary",
+    "description": "Finance users can filter promotion requests, approve one at the proposed salary, and see its status update.",
+    "category": "Finance Promotion Approval",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/promosi"
+      },
+      {
+        "type": "action",
+        "description": "Filter promotion requests by status"
+      },
+      {
+        "type": "action",
+        "description": "Approve a promotion request at the proposed salary"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the request status is updated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC036",
+    "title": "Change a user's active status",
+    "description": "An admin can disable or re-enable a user account and see the status update in the list.",
+    "category": "Admin User Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the admin user management page"
+      },
+      {
+        "type": "action",
+        "description": "Choose an existing user account"
+      },
+      {
+        "type": "action",
+        "description": "Toggle the user's active status"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the account status is updated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated status is visible in the user list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC037",
+    "title": "Deactivate an employee",
+    "description": "HRD can deactivate an employee and see the employee status change in the list.",
+    "category": "HRD Employee Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /hrd/karyawan"
+      },
+      {
+        "type": "action",
+        "description": "Open an employee record"
+      },
+      {
+        "type": "action",
+        "description": "Deactivate the employee"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the employee status changes to inactive"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the deactivated employee remains visible in the management list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC038",
+    "title": "Edit an attendance record",
+    "description": "HRD can update clock in, clock out, or status for an attendance record and see the saved values reflected.",
+    "category": "HRD Attendance Monitoring",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /hrd/absensi"
+      },
+      {
+        "type": "action",
+        "description": "Open an attendance record"
+      },
+      {
+        "type": "action",
+        "description": "Edit the attendance details"
+      },
+      {
+        "type": "action",
+        "description": "Save the changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the attendance record shows the updated values"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the saved attendance entry remains visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC039",
+    "title": "Create an issue without linking an employee",
+    "description": "This verifies that an HRD user can create an issue with a title and description and see it added to the issue list.",
+    "category": "HRD Issue Tracking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the login credentials with {{LOGIN_USER}} and {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the issue tracking page"
+      },
+      {
+        "type": "action",
+        "description": "Create a new issue"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the issue title"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the issue description"
+      },
+      {
+        "type": "action",
+        "description": "Submit the issue"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new issue appears in the issue list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC040",
+    "title": "Mark an invoice as paid",
+    "description": "This verifies that a finance user can open an invoice and mark it as paid so the invoice status updates.",
+    "category": "Finance Vendor and Invoice Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/vendor"
+      },
+      {
+        "type": "action",
+        "description": "Create a vendor"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the vendor name field with a unique vendor name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the category field with a valid vendor category"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the contact information field with valid contact details"
+      },
+      {
+        "type": "action",
+        "description": "Submit the vendor form"
+      },
+      {
+        "type": "action",
+        "description": "Create an invoice for the vendor"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a valid invoice amount"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a valid due date"
+      },
+      {
+        "type": "action",
+        "description": "Submit the invoice form"
+      },
+      {
+        "type": "action",
+        "description": "Open the invoice"
+      },
+      {
+        "type": "action",
+        "description": "Mark the invoice as paid"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the invoice payment status is updated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the invoice remains visible in the list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC041",
+    "title": "Finance user reviews budget warnings and remaining amounts",
+    "description": "A finance user can inspect budget bars and identify departments with warning states.",
+    "category": "Finance Budget Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open budget management"
+      },
+      {
+        "type": "action",
+        "description": "Review the budget summary bars"
+      },
+      {
+        "type": "action",
+        "description": "Inspect spent and remaining amounts"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify budget usage bars are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify budget warning indicators are displayed when applicable"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC042",
+    "title": "Pay an approved reimbursement request",
+    "description": "Finance users can filter reimbursements, open an approved request, and mark it as paid.",
+    "category": "Finance Reimbursement Payment",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/reimburse"
+      },
+      {
+        "type": "action",
+        "description": "Filter reimbursements by status"
+      },
+      {
+        "type": "action",
+        "description": "Open an approved reimbursement request"
+      },
+      {
+        "type": "action",
+        "description": "Mark the reimbursement as paid"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the payment status is updated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC043",
+    "title": "Submit a performance review",
+    "description": "Verify that an HRD user can rate an employee, add notes, and submit a performance review.",
+    "category": "HRD Performance Review",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the performance review page"
+      },
+      {
+        "type": "action",
+        "description": "Select an employee"
+      },
+      {
+        "type": "action",
+        "description": "Set a star rating"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the review notes"
+      },
+      {
+        "type": "action",
+        "description": "Select a recommendation"
+      },
+      {
+        "type": "action",
+        "description": "Submit the performance review"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the submitted review appears in the review list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC044",
+    "title": "Reject a purchase request",
+    "description": "This verifies that a finance user can reject a purchase request and see the rejected status reflected in the list.",
+    "category": "Finance Purchase Request Review",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/dana"
+      },
+      {
+        "type": "action",
+        "description": "Open a purchase request"
+      },
+      {
+        "type": "action",
+        "description": "Reject the purchase request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the request status is updated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the request remains visible in the list"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC045",
+    "title": "Admin reviews budget warnings from the dashboard",
+    "description": "An admin can inspect the dashboard and see which departments have budget warnings.",
+    "category": "Admin Dashboard Overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to open the admin dashboard"
+      },
+      {
+        "type": "action",
+        "description": "Review the budget warning section"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify budget warning entries are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify department spending status is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC046",
+    "title": "Add feedback to a work report",
+    "description": "HRD can open a submitted work report, add feedback, and see the feedback attached to the report.",
+    "category": "HRD Employee Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /hrd/karyawan"
+      },
+      {
+        "type": "action",
+        "description": "Open a submitted work report"
+      },
+      {
+        "type": "action",
+        "description": "Add feedback to the report"
+      },
+      {
+        "type": "action",
+        "description": "Save the feedback"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the feedback is attached to the work report"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated report is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC047",
+    "title": "Adjust a promotion salary before approval",
+    "description": "Finance users can change the salary amount for a promotion request and see the adjusted outcome saved.",
+    "category": "Finance Promotion Approval",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_USER}} into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in {{LOGIN_PASSWORD}} into the password field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/promosi"
+      },
+      {
+        "type": "action",
+        "description": "Review a promotion request"
+      },
+      {
+        "type": "action",
+        "description": "Adjust the salary amount"
+      },
+      {
+        "type": "action",
+        "description": "Submit the adjustment"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated approval outcome is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC048",
+    "title": "Create a vendor record",
+    "description": "This verifies that a finance user can add a new vendor with contact details and see it appear in the vendor list.",
+    "category": "Finance Vendor and Invoice Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /finance/vendor"
+      },
+      {
+        "type": "action",
+        "description": "Create a new vendor"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the vendor name field with a unique vendor name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the category field with a valid vendor category"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the contact information field with valid contact details"
+      },
+      {
+        "type": "action",
+        "description": "Submit the vendor form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new vendor appears in the vendor list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC049",
+    "title": "Submit a leave request with an attachment",
+    "description": "This verifies an employee can attach a file to a request and see the submitted request in history.",
+    "category": "Employee Leave Submission",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the leave request page link"
+      },
+      {
+        "type": "action",
+        "description": "Select a leave request type"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid start date into the start date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid end date into the end date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the reason field with Medical leave with supporting document"
+      },
+      {
+        "type": "action",
+        "description": "Attach a valid file to the request"
+      },
+      {
+        "type": "action",
+        "description": "Submit the leave request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the request appears in submission history"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC050",
+    "title": "Add notes to a leave request",
+    "description": "HRD can add notes to a leave request and see the notes recorded on the request.",
+    "category": "HRD Leave Approval",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /hrd/pengajuan"
+      },
+      {
+        "type": "action",
+        "description": "Open a leave request"
+      },
+      {
+        "type": "action",
+        "description": "Add HRD notes"
+      },
+      {
+        "type": "action",
+        "description": "Save the notes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the notes are recorded on the request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated request details are displayed"
+      }
+    ],
+    "priority": "Medium"
+  }
+]

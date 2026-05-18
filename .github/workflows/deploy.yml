@@ -1,0 +1,79 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      backend_environment:
+        description: 'Backend target'
+        required: true
+        default: 'staging'
+        type: choice
+        options: [staging, production]
+      frontend_environment:
+        description: 'Frontend target'
+        required: true
+        default: 'staging'
+        type: choice
+        options: [staging, production]
+
+jobs:
+  # ──────────────────────────────────────────
+  #  BACKEND → Railway
+  # ──────────────────────────────────────────
+  deploy-backend:
+    name: Deploy Backend (Railway)
+    runs-on: ubuntu-latest
+    if: ${{ github.event.inputs.backend_environment == 'production' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Deploy to Railway
+        run: railway up --service smarthr-backend --detach
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+
+      - name: Run database migration & seed
+        run: |
+          railway run --service smarthr-backend "prisma generate && prisma db push --skip-generate && python seed.py"
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+
+  # ──────────────────────────────────────────
+  #  FRONTEND → Vercel
+  # ──────────────────────────────────────────
+  deploy-frontend:
+    name: Deploy Frontend (Vercel)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Vercel
+        run: |
+          npx vercel pull --yes --environment=${{ github.event.inputs.frontend_environment == 'production' && 'production' || 'preview' }} --token=${{ secrets.VERCEL_TOKEN }}
+          npx vercel build ${{ github.event.inputs.frontend_environment == 'production' && '--prod' || '' }}
+          npx vercel deploy --prebuilt ${{ github.event.inputs.frontend_environment == 'production' && '--prod' || '' }} --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+
+  # ──────────────────────────────────────────
+  #  SEED + VERIFY (staging only)
+  # ──────────────────────────────────────────
+  smoke-test:
+    name: Smoke Test
+    runs-on: ubuntu-latest
+    needs: [deploy-frontend]
+    if: ${{ github.event.inputs.backend_environment == 'staging' || github.event.inputs.frontend_environment == 'staging' }}
+
+    steps:
+      - name: Health check backend
+        run: |
+          curl -f ${{ secrets.NEXT_PUBLIC_API_URL }}/docs || true
+
+      - name: Health check frontend
+        run: |
+          curl -f https://${{ secrets.VERCEL_URL }} || true

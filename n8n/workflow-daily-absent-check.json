@@ -1,0 +1,224 @@
+{
+  "name": "SmartHR - Pengecekan Absen Harian 09:00",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Jadwal: Setiap Jam 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://backend:8000/api/attendance/absent-today",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "smarthr-n8n-dev-key-change-in-production"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "get-absent",
+      "name": "GET absent-today (API Key)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.total_absent }}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      },
+      "id": "if-absent",
+      "name": "Ada yang Belum Absen?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/attendance/mark-absent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "smarthr-n8n-dev-key-change-in-production"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "mark-absent",
+      "name": "POST mark-absent (API Key)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [850, 250]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.item.json;\nconst previousData = $('GET absent-today (API Key)').item.json;\nconst absentList = previousData.absent_employees || [];\nconst employeeNames = absentList.map(e => `${e.full_name} (${e.nip}) - ${e.department}`).join('\\n');\n\nreturn {\n  date: previousData.date,\n  total_marked: data.total_marked || 0,\n  employees: employeeNames,\n  message: `[SmartHR Alert] ${data.total_marked} karyawan ditandai absent per ${previousData.date}:\\n\\n${employeeNames}`,\n  severity: 'warning'\n};"
+      },
+      "id": "format-notif",
+      "name": "Format Notifikasi HRD",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1050, 250]
+    },
+    {
+      "parameters": {},
+      "id": "end-hrd",
+      "name": "Selesai (Ada Absent)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1250, 250]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "message",
+              "value": "Semua karyawan sudah absen hari ini."
+            },
+            {
+              "name": "date",
+              "value": "={{ $json.date }}"
+            }
+          ]
+        }
+      },
+      "id": "all-present",
+      "name": "Semua Hadir",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [850, 400]
+    },
+    {
+      "parameters": {},
+      "id": "end-all",
+      "name": "Selesai (Semua Hadir)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1050, 400]
+    },
+    {
+      "parameters": {
+        "content": "## Workflow Pengecekan Absen Harian\n\n**Trigger:** Schedule tiap jam 09:00\n\n**Flow:**\n1. GET /api/attendance/absent-today → cek siapa belum absen\n2. Jika ada → POST /api/attendance/mark-absent → tandai absent di DB\n3. Format notifikasi untuk HRD\n4. Jika semua hadir → selesai\n\n**Auth:** Pakai X-API-Key header (no expiry)"
+      },
+      "id": "sticky-doc",
+      "name": "Dokumentasi",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [250, 100]
+    }
+  ],
+  "connections": {
+    "Jadwal: Setiap Jam 09:00": {
+      "main": [
+        [
+          {
+            "node": "GET absent-today (API Key)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET absent-today (API Key)": {
+      "main": [
+        [
+          {
+            "node": "Ada yang Belum Absen?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ada yang Belum Absen?": {
+      "main": [
+        [
+          {
+            "node": "POST mark-absent (API Key)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Semua Hadir",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST mark-absent (API Key)": {
+      "main": [
+        [
+          {
+            "node": "Format Notifikasi HRD",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Notifikasi HRD": {
+      "main": [
+        [
+          {
+            "node": "Selesai (Ada Absent)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Semua Hadir": {
+      "main": [
+        [
+          {
+            "node": "Selesai (Semua Hadir)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveExecutionProgress": false,
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": null,
+  "pinData": {},
+  "versionId": "1.0.0",
+  "active": false
+}

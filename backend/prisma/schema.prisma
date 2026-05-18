@@ -1,0 +1,471 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-py"
+  interface = "asyncio"
+}
+
+enum Role {
+  Admin
+  HRD
+  Finance
+  Employee
+}
+
+model User {
+  id            String     @id @default(uuid())
+  email         String     @unique
+  password_hash String
+  role          Role       @default(Employee)
+  is_active     Boolean    @default(true)
+  created_at    DateTime   @default(now())
+  updated_at    DateTime   @updatedAt
+  refresh_token String?
+
+  employee Employee?
+  sops_documents SopsDocument[]
+  chat_sessions  ChatSession[]
+
+  @@map("users")
+}
+
+model Employee {
+  id          String   @id @default(uuid())
+  user_id     String   @unique
+  nip         String   @unique
+  full_name   String
+  department  String   @default("")
+  position    String   @default("")
+  join_date   DateTime
+  status      String   @default("active") // active, inactive, resigned
+  phone       String   @default("")
+  address     String   @default("")
+  emergency_contact String @default("")
+  emergency_phone   String @default("")
+  photo_url   String   @default("")
+  contract_url String  @default("")
+  contract_type String @default("tetap") // tetap, kontrak
+  contract_end   DateTime?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  user                User                @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  attendance_records  AttendanceRecord[]
+  salary              Salary?
+  payrolls            Payroll[]
+  leave_requests      LeaveRequest[]
+  work_reports        WorkReport[]
+  performance_reviews PerformanceReview[]
+  promotion_requests   PromotionRequest[]
+  purchase_requests    PurchaseRequest[]
+  issues               Issue[]
+
+  @@map("employees")
+}
+
+model AttendanceRecord {
+  id          String    @id @default(uuid())
+  employee_id String
+  clock_in    DateTime
+  clock_out   DateTime?
+  status      String    @default("present") // present, late, absent
+  date        String    // YYYY-MM-DD
+  notes       String?
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+
+  employee Employee @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+
+  @@map("attendance_records")
+}
+
+model WorkSchedule {
+  id                String   @id @default(uuid())
+  name              String
+  start_time        String   // "08:00"
+  end_time          String   // "17:00"
+  tolerance_minutes Int      @default(15)
+  department        String   @default("") // empty = company-wide default
+  is_active         Boolean  @default(true)
+  effective_from    DateTime @default(now())
+  effective_until   DateTime?
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  @@map("work_schedules")
+}
+
+model SopExtractedRule {
+  id              String   @id @default(uuid())
+  sop_document_id String
+  rule_type       String   @default("all") // work_schedule, overtime, payroll, tax_policy, all
+  extracted_json  String   @db.Text        // Full JSON output from AI
+  status          String   @default("draft") // draft, pending, approved, applied, rejected
+  approved_by     String?
+  approved_at     DateTime?
+  applied_at      DateTime?
+  notes           String?  @db.Text
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  @@map("sop_extracted_rules")
+}
+
+model PayrollRule {
+  id                   String    @id @default(uuid())
+  department           String?   // null = company-wide default
+  name                 String    @default("Default")
+  start_time           String    @default("08:00")
+  end_time             String    @default("17:00")
+  tolerance_minutes    Int       @default(15)
+  normal_hours_per_day Float     @default(8)
+  overtime_rate_1      Float     @default(1.5)
+  overtime_rate_2      Float     @default(2.0)
+  hourly_rate_divisor  Float     @default(173)
+  tax_scheme                  String    @default("gross") // gross, net, gross-up
+  potongan_telat_per_hari     Float     @default(0)
+  potongan_alpha_per_hari     Float     @default(0)
+  max_toleransi_telat_bln     Int       @default(3)
+  is_active                   Boolean   @default(true)
+  effective_from              DateTime  @default(now())
+  effective_until             DateTime?
+  sop_rule_id                 String?
+  created_at                  DateTime  @default(now())
+  updated_at                  DateTime  @updatedAt
+
+  @@map("payroll_rules")
+}
+
+model Salary {
+  id              String   @id @default(uuid())
+  employee_id     String   @unique
+  base_salary     Float
+  fixed_allowance Float    @default(0)
+  ptkp_status     String   @default("TK/0")
+  status          String   @default("pending") // pending, active, rejected
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  employee Employee @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+
+  @@map("salaries")
+}
+
+model Payroll {
+  id                 String   @id @default(uuid())
+  employee_id        String
+  period             String   // "YYYY-MM"
+  base_salary        Float
+  fixed_allowance    Float    @default(0)
+  variable_allowance Float    @default(0)
+  overtime_hours     Float    @default(0)
+  overtime_pay       Float    @default(0)
+  bpjs_jht           Float    @default(0)
+  bpjs_jp            Float    @default(0)
+  bpjs_kesehatan     Float    @default(0)
+  pph21              Float    @default(0)
+  deductions         Float    @default(0)
+  nett_salary        Float    @default(0)
+  payslip_url        String   @default("")
+  status             String   @default("draft")
+  notes              String?
+  created_at         DateTime @default(now())
+  updated_at         DateTime @updatedAt
+
+  employee Employee @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+
+  @@map("payrolls")
+}
+
+model FinanceTransaction {
+  id               String   @id @default(uuid())
+  type             String   // income, expense
+  category         String
+  amount           Float
+  description      String   @default("")
+  transaction_date String   // YYYY-MM-DD
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  @@map("finance_transactions")
+}
+
+model SopsDocument {
+  id          String   @id @default(uuid())
+  filename    String
+  title       String?
+  file_size   Int
+  chunk_count Int      @default(0)
+  content     String?
+  description String?
+  uploaded_by String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  uploader User @relation(fields: [uploaded_by], references: [id])
+
+  @@map("sops_documents")
+}
+
+model ChatSession {
+  id         String   @id @default(uuid())
+  user_id    String
+  title      String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  user     User          @relation(fields: [user_id], references: [id])
+  messages ChatMessage[]
+
+  @@map("chat_sessions")
+}
+
+model ChatMessage {
+  id         String   @id @default(uuid())
+  session_id String
+  role       String   // user, assistant
+  content    String   @db.Text
+  sources    String?  @db.Text  // JSON string [{filename, title, excerpt}]
+  created_at DateTime @default(now())
+
+  session ChatSession @relation(fields: [session_id], references: [id], onDelete: Cascade)
+
+  @@map("chat_messages")
+}
+
+model LeaveRequest {
+  id          String   @id @default(uuid())
+  employee_id String
+  type        String   // cuti_tahunan, cuti_menikah, cuti_melahirkan, izin, sakit, lembur, reimbursement
+  start_date  String   // YYYY-MM-DD
+  end_date    String?  // YYYY-MM-DD, nullable for single-day
+  reason      String   @db.Text
+  attachment  String   @default("")
+  amount      Float    @default(0)
+  status      String   @default("pending") // pending, approved, rejected, paid
+  approved_by String?
+  paid_by     String?
+  paid_at     DateTime?
+  notes       String?  @db.Text
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  employee Employee @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+
+  @@map("leave_requests")
+}
+
+model WorkReport {
+  id          String   @id @default(uuid())
+  employee_id String
+  content     String   @db.Text
+  attachment  String   @default("")
+  feedback    String   @default("") @db.Text
+  reviewed_by String?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  employee Employee @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+
+  @@map("work_reports")
+}
+
+model JobPosting {
+  id           String   @id @default(uuid())
+  title        String
+  department   String
+  description  String   @db.Text
+  requirements String   @db.Text
+  status       String   @default("open") // open, closed
+  created_by   String
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  @@map("job_postings")
+}
+
+model TrainingProgram {
+  id          String   @id @default(uuid())
+  title       String
+  description String   @db.Text
+  trainer     String   @default("")
+  date_start  String   @default("")
+  date_end    String   @default("")
+  status      String   @default("planned")
+  created_by  String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  @@map("training_programs")
+}
+
+model PerformanceReview {
+  id            String   @id @default(uuid())
+  employee_id   String
+  rating        Int
+  notes         String   @db.Text
+  recommendation String  @default("maintain")
+  reviewed_by   String
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  employee Employee @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+
+  @@map("performance_reviews")
+}
+
+model Issue {
+  id          String   @id @default(uuid())
+  title       String
+  description String   @db.Text
+  employee_id String?
+  status      String   @default("open") // open, in_progress, resolved
+  reported_by String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  employee Employee? @relation(fields: [employee_id], references: [id], onDelete: SetNull)
+
+  @@map("issues")
+}
+
+model PromotionRequest {
+  id                    String    @id @default(uuid())
+  employee_id           String
+  performance_review_id String
+  current_salary        Float
+  proposed_salary       Float
+  adjusted_salary       Float?
+  reason                String    @db.Text
+  hrd_notes             String    @default("") @db.Text
+  status                String    @default("pending_finance")
+  defer_until           DateTime?
+  finance_notes         String    @default("") @db.Text
+  admin_notes           String    @default("") @db.Text
+  admin_reviewed_by     String?
+  finance_reviewed_by   String?
+  reviewed_at           DateTime?
+  created_at            DateTime  @default(now())
+  updated_at            DateTime  @updatedAt
+
+  employee Employee @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+
+  @@map("promotion_requests")
+}
+
+model DepartmentBudget {
+  id         String   @id @default(uuid())
+  department String
+  period     String   // "YYYY-MM"
+  budget     Float
+  notes      String   @default("") @db.Text
+  created_by String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@unique([department, period])
+  @@map("department_budgets")
+}
+
+model PurchaseRequest {
+  id              String    @id @default(uuid())
+  employee_id     String
+  department      String
+  title           String
+  amount          Float
+  description     String    @db.Text
+  urgency         String    @default("medium") // low, medium, high
+  category        String    @default("other")  // software, hardware, event, office, other
+  attachment      String    @default("")
+  status          String    @default("pending") // pending, approved, rejected, revised, paid
+  finance_notes   String    @default("") @db.Text
+  reviewed_by     String?
+  reviewed_at     DateTime?
+  paid_at         DateTime?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+
+  employee Employee @relation(fields: [employee_id], references: [id], onDelete: Cascade)
+
+  @@map("purchase_requests")
+}
+
+model Vendor {
+  id         String   @id @default(uuid())
+  name       String
+  category   String   @default("") // supplier, outsourcing, service, other
+  contact    String   @default("")
+  phone      String   @default("")
+  email      String   @default("")
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  invoices VendorInvoice[]
+
+  @@map("vendors")
+}
+
+model VendorInvoice {
+  id             String    @id @default(uuid())
+  vendor_id      String
+  invoice_number String    @default("")
+  amount         Float
+  due_date       String    // YYYY-MM-DD
+  description    String    @default("") @db.Text
+  status         String    @default("pending") // pending, paid, overdue
+  paid_at        DateTime?
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @updatedAt
+
+  vendor Vendor @relation(fields: [vendor_id], references: [id], onDelete: Cascade)
+
+  @@map("vendor_invoices")
+}
+
+model TaxRecord {
+  id         String   @id @default(uuid())
+  type       String   // pph21, ppn, pph_badan, pph_final
+  period     String   // YYYY-MM
+  amount     Float
+  dpp        Float    @default(0)
+  due_date   String   // YYYY-MM-DD
+  status     String   @default("pending") // pending, paid
+  notes      String   @default("") @db.Text
+  billing_id String   @default("")
+  ntpn       String   @default("")
+  paid_at    DateTime?
+  created_by String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("tax_records")
+}
+
+model Notification {
+  id         String   @id @default(uuid())
+  user_id    String
+  title      String
+  message    String   @db.Text
+  type       String   @default("info") // info, success, warning, error
+  is_read    Boolean  @default(false)
+  link       String   @default("")
+  created_at DateTime @default(now())
+
+  @@map("notifications")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  action     String   // salary_approved, salary_rejected, salary_updated, bulk_pay, transaction_large
+  entity_type String  // salary, payroll, transaction
+  entity_id  String
+  details    String   @db.Text  // JSON: {who, what, old, new, notes}
+  user_id    String
+  user_name  String   @default("")
+  created_at DateTime @default(now())
+
+  @@map("audit_logs")
+}

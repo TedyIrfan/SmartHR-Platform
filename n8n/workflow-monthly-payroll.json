@@ -1,0 +1,116 @@
+{
+  "name": "SmartHR - Penggajian Bulanan Otomatis",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Jadwal: Setiap Hari",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const now = new Date();\nconst year = now.getFullYear();\nconst month = String(now.getMonth() + 1).padStart(2, '0');\nconst lastDay = new Date(year, now.getMonth() + 1, 0).getDate();\nconst today = now.getDate();\n\nif (today === lastDay) {\n  return { shouldRun: true, period: `${year}-${month}` };\n}\nreturn {};"
+      },
+      "id": "check-last-day",
+      "name": "Cek: Apakah Hari Terakhir Bulan?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/payroll/calculate-bulk",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "smarthr-n8n-dev-key-change-in-production"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "period",
+              "value": "={{ $json.period }}"
+            }
+          ]
+        }
+      },
+      "id": "calculate-bulk",
+      "name": "POST /api/payroll/calculate-bulk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nif (data.total_processed > 0) {\n  return {\n    message: `Penggajian ${data.period} selesai`,\n    processed: data.total_processed,\n    errors: data.total_errors,\n    payroll_total: data.data.reduce((sum, p) => sum + p.nett_salary, 0)\n  };\n}\nreturn { message: 'Tidak ada data untuk diproses' };"
+      },
+      "id": "result-summary",
+      "name": "Ringkasan Hasil",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [850, 300]
+    }
+  ],
+  "connections": {
+    "Jadwal: Setiap Hari": {
+      "main": [
+        [
+          {
+            "node": "Cek: Apakah Hari Terakhir Bulan?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cek: Apakah Hari Terakhir Bulan?": {
+      "main": [
+        [
+          {
+            "node": "POST /api/payroll/calculate-bulk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST /api/payroll/calculate-bulk": {
+      "main": [
+        [
+          {
+            "node": "Ringkasan Hasil",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "saveExecutionProgress": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "1",
+  "active": false
+}

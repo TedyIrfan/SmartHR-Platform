@@ -1,0 +1,124 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smarthr-postgres
+    environment:
+      POSTGRES_USER: smarthr
+      POSTGRES_PASSWORD: smarthr_secret
+      POSTGRES_DB: smarthr_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smarthr -d smarthr_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smarthr-backend
+    ports:
+      - "8001:8000"
+    environment:
+      DATABASE_URL: postgresql://smarthr:smarthr_secret@postgres:5432/smarthr_db
+      JWT_SECRET: super-secret-jwt-key-change-in-production
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      REFRESH_TOKEN_EXPIRE_DAYS: 7
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_KEY: ${SUPABASE_KEY:-}
+      SUPABASE_BUCKET: ${SUPABASE_BUCKET:-smarthr-files}
+      ENVIRONMENT: development
+      N8N_API_KEY: smarthr-n8n-dev-key-change-in-production
+      CHROMADB_HOST: chromadb
+      CHROMADB_PORT: 8000
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_BASE: ${LLM_API_BASE:-https://api.opencode.ai/v1}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-v4-pro}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      chromadb:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+      - uploads_data:/app/uploads
+      - chroma_model_cache:/root/.cache/chroma
+    command: >
+      sh -c "
+        prisma generate &&
+        prisma db push --skip-generate &&
+        uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: smarthr-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@tirta.id
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+  chromadb:
+    image: chromadb/chroma:0.5.23
+    container_name: smarthr-chromadb
+    environment:
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: /chroma/chroma
+      ANONYMIZED_TELEMETRY: "FALSE"
+    ports:
+      - "8002:8000"
+    volumes:
+      - chromadb_data:/chroma/chroma
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: smarthr-n8n
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      N8N_ENCRYPTION_KEY: n8n-dev-encryption-key-change-in-production
+      N8N_USER_MANAGEMENT_DISABLED: "true"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_COMMUNITY_PACKAGES_ENABLED: "true"
+      WEBHOOK_URL: http://localhost:5678/
+    ports:
+      - "5678:5678"
+    depends_on:
+      - postgres
+      - backend
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smarthr-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8001
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/src:/app/src
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+  chromadb_data:
+  chroma_model_cache:
+  uploads_data:
+  n8n_data:

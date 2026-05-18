@@ -1,0 +1,617 @@
+version: "2"
+type: frontend
+tech_stack:
+  - TypeScript
+  - Next.js 16 (App Router)
+  - React 19
+  - Tailwind CSS 4
+  - shadcn/ui
+  - Lucide React icons
+routes:
+  - path: /
+    file: src/app/page.tsx
+    auth_required: false
+    description: Redirects to /login
+  - path: /login
+    file: src/app/login/page.tsx
+    auth_required: false
+    description: User login page with email/password and demo account buttons
+  - path: /admin
+    file: src/app/(admin)/admin/page.tsx
+    auth_required: true
+    description: Admin dashboard with financial overview and pending approvals
+  - path: /admin/karyawan
+    file: src/app/(admin)/admin/karyawan/page.tsx
+    auth_required: true
+    description: Employee management, salary approval, work report viewing
+  - path: /admin/absensi
+    file: src/app/(admin)/admin/absensi/page.tsx
+    auth_required: true
+    description: Attendance monitoring, mark absent, monthly reports
+  - path: /admin/keuangan
+    file: src/app/(admin)/admin/keuangan/page.tsx
+    auth_required: true
+    description: Financial summary overview
+  - path: /admin/chat
+    file: src/app/(admin)/admin/chat/page.tsx
+    auth_required: true
+    description: AI chatbot with RAG SOP context
+  - path: /admin/pengaturan
+    file: src/app/(admin)/admin/pengaturan/page.tsx
+    auth_required: true
+    description: User management and work schedule configuration
+  - path: /hrd
+    file: src/app/(hrd)/hrd/page.tsx
+    auth_required: true
+    description: HRD dashboard with employee stats and pending items
+  - path: /hrd/karyawan
+    file: src/app/(hrd)/hrd/karyawan/page.tsx
+    auth_required: true
+    description: Employee CRUD, contract management, work report review
+  - path: /hrd/absensi
+    file: src/app/(hrd)/hrd/absensi/page.tsx
+    auth_required: true
+    description: Attendance reports, team calendar, mark absent, edit records
+  - path: /hrd/pengajuan
+    file: src/app/(hrd)/hrd/pengajuan/page.tsx
+    auth_required: true
+    description: Leave request approval/rejection with quota display
+  - path: /hrd/rekrutmen
+    file: src/app/(hrd)/hrd/rekrutmen/page.tsx
+    auth_required: true
+    description: Job posting creation and management
+  - path: /hrd/pelatihan
+    file: src/app/(hrd)/hrd/pelatihan/page.tsx
+    auth_required: true
+    description: Training program creation and status management
+  - path: /hrd/penilaian
+    file: src/app/(hrd)/hrd/penilaian/page.tsx
+    auth_required: true
+    description: Performance reviews, promotion requests, rating trends
+  - path: /hrd/isu
+    file: src/app/(hrd)/hrd/isu/page.tsx
+    auth_required: true
+    description: Employee issue tracking and resolution
+  - path: /hrd/sop
+    file: src/app/(hrd)/hrd/sop/page.tsx
+    auth_required: true
+    description: SOP document upload and management for AI RAG
+  - path: /hrd/chat
+    file: src/app/(hrd)/hrd/chat/page.tsx
+    auth_required: true
+    description: AI chatbot with RAG SOP context
+  - path: /finance
+    file: src/app/(finance)/finance/page.tsx
+    auth_required: true
+    description: Finance dashboard with summary stats
+  - path: /finance/penggajian
+    file: src/app/(finance)/finance/penggajian/page.tsx
+    auth_required: true
+    description: Payroll management, bulk calculation, payslips, audit logs
+  - path: /finance/promosi
+    file: src/app/(finance)/finance/promosi/page.tsx
+    auth_required: true
+    description: Promotion request review and approval/adjustment
+  - path: /finance/reimburse
+    file: src/app/(finance)/finance/reimburse/page.tsx
+    auth_required: true
+    description: Reimbursement review and payment
+  - path: /finance/dana
+    file: src/app/(finance)/finance/dana/page.tsx
+    auth_required: true
+    description: Purchase/dana request review and approval/payment
+  - path: /finance/vendor
+    file: src/app/(finance)/finance/vendor/page.tsx
+    auth_required: true
+    description: Vendor and invoice management
+  - path: /finance/pajak
+    file: src/app/(finance)/finance/pajak/page.tsx
+    auth_required: true
+    description: Tax record creation and payment tracking
+  - path: /finance/anggaran
+    file: src/app/(finance)/finance/anggaran/page.tsx
+    auth_required: true
+    description: Department budget setting and usage monitoring
+  - path: /finance/keuangan
+    file: src/app/(finance)/finance/keuangan/page.tsx
+    auth_required: true
+    description: Transaction management and Excel export
+  - path: /finance/chat
+    file: src/app/(finance)/finance/chat/page.tsx
+    auth_required: true
+    description: AI chatbot with RAG SOP context
+  - path: /pegawai
+    file: src/app/(employee)/pegawai/page.tsx
+    auth_required: true
+    description: Employee dashboard with attendance and payroll summary
+  - path: /pegawai/absensi
+    file: src/app/(employee)/pegawai/absensi/page.tsx
+    auth_required: true
+    description: Clock in/out, attendance calendar, team calendar
+  - path: /pegawai/pengajuan
+    file: src/app/(employee)/pegawai/pengajuan/page.tsx
+    auth_required: true
+    description: Leave, permission, reimbursement, and purchase requests
+  - path: /pegawai/gaji
+    file: src/app/(employee)/pegawai/gaji/page.tsx
+    auth_required: true
+    description: Payslip viewing with detailed breakdown and PDF download
+  - path: /pegawai/kinerja
+    file: src/app/(employee)/pegawai/kinerja/page.tsx
+    auth_required: true
+    description: Work report submission and history
+  - path: /pegawai/chat
+    file: src/app/(employee)/pegawai/chat/page.tsx
+    auth_required: true
+    description: AI chatbot with RAG SOP context
+  - path: /pegawai/profil
+    file: src/app/(employee)/pegawai/profil/page.tsx
+    auth_required: true
+    description: Profile viewing, editing, photo upload, password change
+features:
+  - name: User Login
+    description: Login with email and password, demo account quick-fill buttons
+    files:
+      - src/app/login/page.tsx
+      - src/contexts/auth-context.tsx
+    entry_route: /login
+    user_interactions:
+      - Fill email input field
+      - Fill password input field
+      - Toggle password visibility
+      - Click demo account button (Karyawan/HRD/Finance/Admin)
+      - Click Login button to submit
+      - See error message on invalid credentials
+      - Auto-redirect to role dashboard on success
+    api_calls:
+      - method: POST
+        endpoint: /api/auth/login
+    auth_required: false
+  - name: Employee Attendance Clock In/Out
+    description: Employee clocks in and out, views attendance calendar and schedule
+    files:
+      - src/app/(employee)/pegawai/absensi/page.tsx
+      - src/components/attendance-calendar.tsx
+    entry_route: /pegawai/absensi
+    user_interactions:
+      - View real-time clock and work schedule
+      - Click Clock In button with confirmation dialog
+      - Click Clock Out button with confirmation dialog
+      - Navigate attendance calendar by month
+      - View team calendar with leave indicators
+      - See monthly attendance summary statistics
+    api_calls:
+      - method: GET
+        endpoint: /api/attendance/my-report
+      - method: GET
+        endpoint: /api/attendance/schedule
+      - method: POST
+        endpoint: /api/attendance/clock-in
+      - method: POST
+        endpoint: /api/attendance/clock-out
+    auth_required: true
+  - name: Employee Leave Submission
+    description: Employee submits leave, permission, sick, or reimbursement requests
+    files:
+      - src/app/(employee)/pegawai/pengajuan/page.tsx
+      - src/app/(employee)/pegawai/pengajuan/purchase-section.tsx
+    entry_route: /pegawai/pengajuan
+    user_interactions:
+      - View remaining cuti quota with progress bar
+      - Select leave type (cuti_tahunan, izin, sakit, lembur, reimbursement)
+      - Fill start date and end date
+      - Enter reason for leave
+      - Attach file (optional)
+      - Submit leave request
+      - View submission history with status badges
+      - Tab between leave and purchase request views
+    api_calls:
+      - method: GET
+        endpoint: /api/leaves
+      - method: GET
+        endpoint: /api/leaves/quota
+      - method: POST
+        endpoint: /api/leaves
+    auth_required: true
+  - name: Employee Payslip Viewing
+    description: Employee views payslips with detailed breakdown and PDF download
+    files:
+      - src/app/(employee)/pegawai/gaji/page.tsx
+    entry_route: /pegawai/gaji
+    user_interactions:
+      - View total salary received banner
+      - See month-over-month comparison
+      - Expand payslip card for detailed breakdown
+      - View salary components (base, allowances, overtime, deductions)
+      - Download payslip as PDF
+    api_calls:
+      - method: GET
+        endpoint: /api/payroll/mine
+    auth_required: true
+  - name: Employee Profile Management
+    description: Employee views and edits profile, uploads photo, changes password
+    files:
+      - src/app/(employee)/pegawai/profil/page.tsx
+    entry_route: /pegawai/profil
+    user_interactions:
+      - View profile info (email, NIP, department, position, join date)
+      - Edit contact info (phone, address, emergency contact)
+      - Upload profile photo with preview
+      - Change password (old + new password)
+      - View department colleagues
+    api_calls:
+      - method: GET
+        endpoint: /api/employees/me
+      - method: PUT
+        endpoint: /api/employees/me
+      - method: PUT
+        endpoint: /api/auth/change-password
+      - method: GET
+        endpoint: /api/employees
+    auth_required: true
+  - name: Employee Work Report
+    description: Employee submits work reports and views history
+    files:
+      - src/app/(employee)/pegawai/kinerja/page.tsx
+    entry_route: /pegawai/kinerja
+    user_interactions:
+      - Write work report content in textarea
+      - Attach file (optional, JPG/PNG/PDF)
+      - Submit report
+      - View report history with timestamps
+    api_calls:
+      - method: GET
+        endpoint: /api/work-reports
+      - method: POST
+        endpoint: /api/work-reports
+    auth_required: true
+  - name: HRD Employee Management
+    description: HRD creates, edits, and manages employees including salaries and work reports
+    files:
+      - src/app/(hrd)/hrd/karyawan/page.tsx
+    entry_route: /hrd/karyawan
+    user_interactions:
+      - Search employees by name
+      - Filter by department and status
+      - Paginate through employee list
+      - Create new employee with full details
+      - Edit employee details
+      - Deactivate employee
+      - View contract expiry warnings
+      - View employee work reports with feedback
+    api_calls:
+      - method: GET
+        endpoint: /api/employees
+      - method: POST
+        endpoint: /api/employees
+      - method: PUT
+        endpoint: /api/employees/:id
+      - method: DELETE
+        endpoint: /api/employees/:id
+      - method: GET
+        endpoint: /api/work-reports/all
+    auth_required: true
+  - name: HRD Attendance Monitoring
+    description: HRD views attendance reports, marks absent, edits records, views team calendar
+    files:
+      - src/app/(hrd)/hrd/absensi/page.tsx
+    entry_route: /hrd/absensi
+    user_interactions:
+      - Select month and status filter
+      - View paginated attendance records
+      - Mark individual employees as absent
+      - Edit attendance records (clock in, clock out, status)
+      - View team leave calendar
+    api_calls:
+      - method: GET
+        endpoint: /api/attendance/report
+      - method: POST
+        endpoint: /api/attendance/mark-absent
+      - method: PUT
+        endpoint: /api/attendance/record/:id
+    auth_required: true
+  - name: HRD Leave Approval
+    description: HRD approves or rejects employee leave requests
+    files:
+      - src/app/(hrd)/hrd/pengajuan/page.tsx
+    entry_route: /hrd/pengajuan
+    user_interactions:
+      - Filter by leave status
+      - Paginate through leave submissions
+      - View employee name, leave type, dates, reason
+      - Add HRD notes
+      - Click Approve or Reject button
+      - View remaining cuti quota for employees
+    api_calls:
+      - method: GET
+        endpoint: /api/leaves/all
+      - method: GET
+        endpoint: /api/leaves/quota
+      - method: PUT
+        endpoint: /api/leaves/:id
+    auth_required: true
+  - name: HRD Performance Review
+    description: HRD rates employees, submits promotion requests, views performance trends
+    files:
+      - src/app/(hrd)/hrd/penilaian/page.tsx
+    entry_route: /hrd/penilaian
+    user_interactions:
+      - Select employee from dropdown
+      - Set star rating (1-5)
+      - Write review notes
+      - Select recommendation (promote/maintain/demote)
+      - Open promotion modal for promote recommendations
+      - Enter proposed salary for promotions
+      - Submit promotion request to Finance
+      - View performance trend chart
+    api_calls:
+      - method: GET
+        endpoint: /api/performance
+      - method: POST
+        endpoint: /api/performance
+      - method: GET
+        endpoint: /api/employees
+      - method: POST
+        endpoint: /api/promotion-requests
+    auth_required: true
+  - name: HRD SOP Document Management
+    description: HRD uploads and manages SOP documents for AI RAG
+    files:
+      - src/app/(hrd)/hrd/sop/page.tsx
+    entry_route: /hrd/sop
+    user_interactions:
+      - Upload SOP PDF or DOCX file (max 10MB)
+      - Enter optional title
+      - View document list with size and chunk count
+      - Delete documents
+    api_calls:
+      - method: GET
+        endpoint: /api/rag/documents
+      - method: POST
+        endpoint: /api/rag/upload
+      - method: DELETE
+        endpoint: /api/rag/documents/:id
+    auth_required: true
+  - name: Finance Payroll Management
+    description: Finance manages payroll, bulk calculation, payslip generation, and audit logs
+    files:
+      - src/app/(finance)/finance/penggajian/page.tsx
+      - src/components/payroll-table.tsx
+    entry_route: /finance/penggajian
+    user_interactions:
+      - View employee salary status and approve/reject
+      - Select payroll period
+      - Bulk calculate payroll for period
+      - Mark payroll as Final
+      - Pay individual payroll records
+      - Bulk pay all final payroll records with balance check
+      - Generate and view payslips
+      - View P&L report, audit logs, and upcoming taxes
+    api_calls:
+      - method: GET
+        endpoint: /api/employees
+      - method: GET
+        endpoint: /api/payroll
+      - method: POST
+        endpoint: /api/payroll/calculate-bulk
+      - method: PUT
+        endpoint: /api/payroll/:id
+      - method: POST
+        endpoint: /api/payroll/bulk-pay
+      - method: POST
+        endpoint: /api/payroll/:id/generate-slip
+      - method: GET
+        endpoint: /api/finance/report
+    auth_required: true
+  - name: Finance Promotion Approval
+    description: Finance reviews, approves, adjusts, defers, or rejects promotion requests
+    files:
+      - src/app/(finance)/finance/promosi/page.tsx
+      - src/components/promotion-list.tsx
+    entry_route: /finance/promosi
+    user_interactions:
+      - View promotion requests with salary comparisons
+      - Filter by status and paginate
+      - Approve promotion at proposed salary
+      - Adjust promotion with different salary amount
+      - Defer promotion with notes
+      - Reject promotion with notes
+    api_calls:
+      - method: GET
+        endpoint: /api/promotion-requests
+      - method: POST
+        endpoint: /api/promotion-requests/:id/approve
+      - method: POST
+        endpoint: /api/promotion-requests/:id/adjust
+      - method: POST
+        endpoint: /api/promotion-requests/:id/defer
+      - method: POST
+        endpoint: /api/promotion-requests/:id/reject
+    auth_required: true
+  - name: Finance Reimbursement Payment
+    description: Finance reviews and pays approved reimbursements
+    files:
+      - src/app/(finance)/finance/reimburse/page.tsx
+      - src/components/reimbursement-list.tsx
+    entry_route: /finance/reimburse
+    user_interactions:
+      - View reimbursement list with employee details
+      - Filter by status
+      - Click Pay to mark reimbursement as paid
+    api_calls:
+      - method: GET
+        endpoint: /api/finance/reimbursements
+      - method: PUT
+        endpoint: /api/finance/reimbursements/:id/pay
+    auth_required: true
+  - name: Finance Purchase Request Review
+    description: Finance approves, rejects, or pays purchase/dana requests
+    files:
+      - src/app/(finance)/finance/dana/page.tsx
+      - src/components/purchase-list.tsx
+    entry_route: /finance/dana
+    user_interactions:
+      - View purchase requests with details
+      - Filter by status and department
+      - Approve purchase request
+      - Reject purchase request
+      - Mark approved purchase as paid
+    api_calls:
+      - method: GET
+        endpoint: /api/purchases
+      - method: PUT
+        endpoint: /api/purchases/:id
+      - method: PUT
+        endpoint: /api/purchases/:id/pay
+    auth_required: true
+  - name: Finance Vendor and Invoice Management
+    description: Finance manages vendors and invoices
+    files:
+      - src/app/(finance)/finance/vendor/page.tsx
+      - src/components/vendor-list.tsx
+    entry_route: /finance/vendor
+    user_interactions:
+      - Create vendor with name, category, contact info
+      - View vendor list and delete vendors
+      - Create invoice for vendor with amount and due date
+      - View invoice list with status
+      - Mark invoice as paid
+    api_calls:
+      - method: GET
+        endpoint: /api/finance/vendors
+      - method: POST
+        endpoint: /api/finance/vendors
+      - method: DELETE
+        endpoint: /api/finance/vendors/:id
+      - method: GET
+        endpoint: /api/finance/vendors/invoices
+      - method: POST
+        endpoint: /api/finance/vendors/invoices
+      - method: PUT
+        endpoint: /api/finance/vendors/invoices/:id/pay
+    auth_required: true
+  - name: Finance Tax Management
+    description: Finance creates and tracks tax payments
+    files:
+      - src/app/(finance)/finance/pajak/page.tsx
+      - src/components/tax-list.tsx
+    entry_route: /finance/pajak
+    user_interactions:
+      - Create tax record with type, amount, period, due date
+      - View tax list with status
+      - Filter by status
+      - Mark tax as paid
+    api_calls:
+      - method: GET
+        endpoint: /api/finance/taxes
+      - method: POST
+        endpoint: /api/finance/taxes
+      - method: PUT
+        endpoint: /api/finance/taxes/:id/pay
+    auth_required: true
+  - name: Finance Budget Management
+    description: Finance sets and monitors department budgets
+    files:
+      - src/app/(finance)/finance/anggaran/page.tsx
+      - src/components/budget-list.tsx
+    entry_route: /finance/anggaran
+    user_interactions:
+      - Select period
+      - Set budget per department with amount and notes
+      - View budget summary with spent/remaining bars
+      - See color-coded budget warnings
+    api_calls:
+      - method: GET
+        endpoint: /api/finance/budgets/summary
+      - method: POST
+        endpoint: /api/finance/budgets
+    auth_required: true
+  - name: Finance Transaction Management
+    description: Finance records transactions and exports to Excel
+    files:
+      - src/app/(finance)/finance/keuangan/page.tsx
+    entry_route: /finance/keuangan
+    user_interactions:
+      - View financial summary cards
+      - Create transaction (income/expense with category)
+      - View transaction table
+      - Delete transactions
+      - Export transactions to Excel file
+    api_calls:
+      - method: GET
+        endpoint: /api/finance/transactions
+      - method: GET
+        endpoint: /api/finance/summary
+      - method: POST
+        endpoint: /api/finance/transactions
+      - method: DELETE
+        endpoint: /api/finance/transactions/:id
+    auth_required: true
+  - name: AI Chatbot
+    description: AI chatbot with RAG context answering HR-related questions from SOPs
+    files:
+      - src/app/(employee)/pegawai/chat/page.tsx
+      - src/app/(hrd)/hrd/chat/page.tsx
+      - src/app/(finance)/finance/chat/page.tsx
+      - src/app/(admin)/admin/chat/page.tsx
+    entry_route: /pegawai/chat
+    user_interactions:
+      - Send message to AI chatbot
+      - View AI response with sources
+      - Create new chat session
+      - Switch between chat sessions in sidebar
+      - Delete chat sessions
+      - Click suggested questions
+    api_calls:
+      - method: GET
+        endpoint: /api/chat/sessions
+      - method: GET
+        endpoint: /api/chat/sessions/:id
+      - method: POST
+        endpoint: /api/chat
+      - method: DELETE
+        endpoint: /api/chat/sessions/:id
+    auth_required: true
+  - name: Admin User Management
+    description: Admin creates and manages user accounts
+    files:
+      - src/app/(admin)/admin/pengaturan/page.tsx
+    entry_route: /admin/pengaturan
+    user_interactions:
+      - View all user accounts with role and status
+      - Create new user with email, password, role
+      - Toggle user active/inactive status
+      - Configure work schedules
+      - Create new work schedule
+    api_calls:
+      - method: GET
+        endpoint: /api/auth/users
+      - method: POST
+        endpoint: /api/auth/register
+      - method: PUT
+        endpoint: /api/auth/users/:id/toggle-active
+      - method: GET
+        endpoint: /api/work-schedules
+      - method: POST
+        endpoint: /api/work-schedules
+    auth_required: true
+  - name: Admin Dashboard Overview
+    description: Admin views full system overview with financial stats and pending approvals
+    files:
+      - src/app/(admin)/admin/page.tsx
+    entry_route: /admin
+    user_interactions:
+      - View system overview dashboard
+      - Review summary cards (financial, employee stats)
+      - View budget warnings
+      - View pending salary and promotion approvals
+      - View large transactions requiring attention
+    api_calls:
+      - method: GET
+        endpoint: /api/finance/summary
+      - method: GET
+        endpoint: /api/finance/budgets/summary
+      - method: GET
+        endpoint: /api/finance/report
+    auth_required: true
+known_limitations: []
